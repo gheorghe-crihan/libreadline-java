@@ -29,6 +29,8 @@
 
 export 
 
+PLATFORM := $(shell uname)
+
 .PHONY: org_gnu_readline_Readline.o
 
 ROOTDIR=../..
@@ -46,7 +48,13 @@ LIB_EXT := dll
 CFLAGS=-DWIN32=$(WIN32) -D__IBMC__
 else
 INCLUDES          = -I $(JAVAINCLUDE) -I $(JAVANATINC)
-LIBPATH           = -L/usr/lib/termcap 
+ifeq ($(PLATFORM),Linux)
+LIBPATH           := -L/usr/lib/termcap
+else ifeq ($(PLATFORM),Darwin)
+LIBPATH           := -L/opt/local/lib
+else ifeq ($(PLATFORM),FreeBSD)
+LIBPATH           := -L/usr/local/lib
+endif
 JavaReadline_LIBS = -lreadline -ltermcap -lhistory
 JavaEditline_LIBS = -ledit -ltermcap
 ifeq (cygwin,$(WIN32))
@@ -56,7 +64,13 @@ CC = gcc
 JAVAC = javac
 OBJ_EXT := o
 LIB_PRE := lib
+ifeq ($(PLATFORM),Linux)
 LIB_EXT := so
+else ifeq ($(PLATFORM),Darwin)
+LIB_EXT := dylib
+else ifeq ($(PLATFORM),FreeBSD)
+LIB_EXT := so
+endif
 CFLAGS=-fPIC -DPOSIX
 endif
 

@@ -26,7 +26,18 @@
 # $Author: bablokb $
 # $Revision: 1.18 $
 #
+PLATFORM := $(shell uname)
 
+ifeq ($(PLATFORM),Linux)
+INCSUBDIR := linux
+LIB_EXT  := so
+else ifeq ($(PLATFORM),Darwin)
+INCSUBDIR := darwin
+LIB_EXT  := dylib
+else ifeq ($(PLATFORM),FreeBSD)
+INCSUBDIR := freebsd
+LIB_EXT  := so
+endif
 TARGET    = libreadline-java
 README    = README README.1st
 NEWS      = NEWS
@@ -42,7 +53,7 @@ DBOTTOM   = "$(COPYRIGHT)<br>Homepage: <a href="$(HOMEPAGE)">$(HOMEPAGE)</a>"
 DHEADER   = "<strong>$(NAME), Version $(VERSION)</strong>"
 DFOOTER   = "<strong>$(NAME), Version $(VERSION)</strong>"
 BIN_ADD   = $(README) $(NEWS) $(TODO) $(CHANGELOG) $(LICENSE) \
-             $(JAR) *.so $(APIDIR)
+             $(JAR) *.$(LIB_EXT) $(APIDIR)
 SRC_ADD   = $(README) $(NEWS) $(TODO) $(CHANGELOG) $(LICENSE) \
              Makefile VERSION $(SUBDIRS) contrib src etc
 MF_STUB   = etc/manifest.stub
@@ -58,7 +69,7 @@ T_LIBS    = JavaReadline
 
 # Operating system dependent
 JAVAINCLUDE       = $(JAVA_HOME)/include
-JAVANATINC        = $(JAVA_HOME)/include/linux
+JAVANATINC        = $(JAVA_HOME)/include/$(INCSUBDIR)
 
 ifeq (MSC,$(WIN32))
 JAVA_HOME := c:/j2sdk1.4.0
@@ -107,7 +118,7 @@ apidoc: $(APIDIR)
 install: jar build-native apidoc
 	install -D $(JAR)    $(DESTDIR)$(JAVALIBDIR)/$(JAR)
 	install -d $(DESTDIR)$(BINLIBDIR)
-	install  *.so        $(DESTDIR)$(BINLIBDIR)
+	install  *.$(LIB_EXT)        $(DESTDIR)$(BINLIBDIR)
 	install -d $(DESTDIR)$(DOCDIR)/$(TARGET)-$(VERSION)
 	cp -r api $(DESTDIR)$(DOCDIR)/$(TARGET)-$(VERSION)
 
@@ -144,6 +155,6 @@ test: $(JAR) build-native
 
 clean:
 	$(MAKE) -C src/native clean
-	-rm -fr `find . -name "*.o" -o -name "*~"` \
+	-rm -fr `find . -name "*.o" -o -name "*.class" -o -name "*~"` \
 		$(JAR) $(TARGET)-*.tar.*z* $(APIDIR) \
-		$(BUILDDIR) *.so .rltest_history
+		$(BUILDDIR) *.$(LIB_EXT) .rltest_history

@@ -1,3 +1,8 @@
+Rationale: I needed to resurrect one of the ancient tools to work under modern
+JDK.
+
+Tools required: JDK21, GNU Make, GNU libreadline.
+
 From: https://sourceforge.net/projects/java-readline/
 
 This is my "port" of GNU-Readline to Java. Actually, it is a crude wrapper 
