@@ -39,6 +39,7 @@ INCLUDES = -I "c:/Programme/DevStudio/VC/include" \
 			-I $(JAVAINCLUDE) -I $(JAVANATINC)
 LIB = "c:/Programme/DevStudio/VC/lib"
 CC = cl
+JAVAC = javac
 OBJ_EXT := obj
 LIB_PRE := 
 LIB_EXT := dll
@@ -52,6 +53,7 @@ ifeq (cygwin,$(WIN32))
 JavaGetline_LIBS = -lcygwin
 endif
 CC = gcc
+JAVAC = javac
 OBJ_EXT := o
 LIB_PRE := lib
 LIB_EXT := so
@@ -110,7 +112,7 @@ org_gnu_readline_Readline.$(OBJ_EXT): org_gnu_readline_Readline.h \
 	                                   -c org_gnu_readline_Readline.c
 
 org_gnu_readline_Readline.h: $(BUILDDIR)/org/gnu/readline/Readline.class
-	javah -classpath $(BUILDDIR) -jni org.gnu.readline.Readline
+	$(JAVAC) -h . -classpath $(BUILDDIR) ../org/gnu/readline/Readline.java
 	touch org_gnu_readline_Readline.h
 
 clean:

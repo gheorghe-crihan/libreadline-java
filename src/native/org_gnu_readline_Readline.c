@@ -96,7 +96,7 @@ JNIEXPORT void JNICALL Java_org_gnu_readline_Readline_initReadlineImpl
    if (is_copy == JNI_TRUE)
     (*env)->ReleaseStringUTFChars(env, jappName, appName);
 #ifdef JavaReadline
-   rl_catch_signals = 0; // don't install signal handlers in JNI code.
+   int rl_catch_signals = 0; // don't install signal handlers in JNI code.
 #endif
 #ifndef JavaGetline
    rl_initialize();
@@ -430,7 +430,7 @@ const char *java_completer(char *text, int state) {
   jtext = (*jniEnv)->NewStringUTF(jniEnv,text);
 
   if (jniMethodId == 0) {
-    return;
+    return ((const char *)NULL);
   }
 
   completion = (*jniEnv)->CallObjectMethod(jniEnv, jniObject,

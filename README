@@ -1,3 +1,5 @@
+From: https://sourceforge.net/projects/java-readline/
+
 This is my "port" of GNU-Readline to Java. Actually, it is a crude wrapper 
 using the Java Native Interface (JNI).
 
